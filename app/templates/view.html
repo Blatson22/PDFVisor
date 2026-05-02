@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Ver PDF - {{ document.filename }}{% endblock %}
+
+{% block head %}
+<style>
+.pdf-container {
+    width: 100%;
+    height: 80vh;
+    border: 1px solid #ddd;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4">{{ document.filename }}</h1>
+  
+  <div id="pdf-container" class="pdf-container"></div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.2.12/pdfobject.min.js"></script>
+<script>
+    const pdfUrl = "{{ file_url }}";
+    const options = {
+        pdfOpenParams: { 
+            view: 'FitV', 
+            pagemode: 'thumbs' 
+        }
+    };
+
+    PDFObject.embed(pdfUrl, "#pdf-container", options);
+</script>
+{% endblock %}

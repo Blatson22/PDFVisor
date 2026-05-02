@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Visor PDF{% endblock %}
+
+{% block content %}
+  <div class="text-center mb-5">
+    <h1 class="display-4 fw-bold">Visor de PDF </h1>
+    <p class="lead">Sube y visualiza tus documentos PDF con una interfaz renovada.</p>
+  </div>
+
+  <!-- Formulario de subida -->
+  <div class="card bg-dark border-secondary shadow-sm mb-5">
+    <div class="card-body">
+      <h2 class="card-title h4">Subir un nuevo PDF</h2>
+      <form action="{{ url_for('main.upload') }}" method="post" enctype="multipart/form-data">
+        <div class="input-group">
+          <input type="file" name="file" class="form-control" accept="application/pdf" required>
+          <button class="btn btn-primary" type="submit">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-upload me-1" viewBox="0 0 16 16">
+              <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+              <path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708l3-3z"/>
+            </svg>
+            Subir
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Documentos disponibles -->
+  <h2 class="mb-4">Documentos Disponibles</h2>
+  {% if documents %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>Nombre del Archivo</th>
+            <th>Tamaño</th>
+            <th>Fecha de Carga</th>
+            <th class="text-end">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for doc in documents %}
+            <tr>
+              <td>{{ doc.filename }}</td>
+              <td>{{ (doc.size / 1024) | round(2) }} KB</td>
+              <td>{{ doc.upload_date.strftime('%Y-%m-%d %H:%M') }}</td>
+              <td class="text-end">
+                <a href="{{ url_for('main.view', doc_id=doc.id) }}" class="btn btn-sm btn-success">Ver</a>
+                <a href="{{ url_for('main.serve_file', filename=doc.filename) }}" class="btn btn-sm btn-outline-light" download>Descargar</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info">No hay documentos PDF subidos todavía.</div>
+  {% endif %}
+{% endblock %}
